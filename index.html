@@ -3,758 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gipfel - Log Workouts, Get Stronger, Stay Motivated</title>
-    <link rel="stylesheet" href="css/footer.css">
+    <title>Gipfel: Workout Planner - Plan the week, log the set, climb the mountain</title>
+    <meta name="description" content="Gipfel is a visual workout planner and training log for iPhone. Plan your week, log every set in seconds, and climb a real mountain as you train.">
+    <meta name="apple-itunes-app" content="app-id=6751023962">
+    <meta property="og:title" content="Gipfel: Workout Planner">
+    <meta property="og:description" content="Plan the week. Log the set. Climb the mountain.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gipfel.app/">
+    <meta property="og:image" content="https://gipfel.app/assets/images/2.0/share.jpg">
+    <link rel="canonical" href="https://gipfel.app/">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/finder.svg">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            overflow: hidden; /* Prevent scrolling */
-            height: 100%;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
-            min-height: 100vh;
+            font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+            color: #5c5c61;
+            background: #fff;
         }
+
+        img { display: block; max-width: 100%; }
+        a:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; border-radius: 8px; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
         /* Navigation */
         .navbar {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            padding: 0.75rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            border-bottom: 2px solid #E3E3E3;
+            border-bottom: 2px solid #e3e3e3;
         }
+        .logo { display: flex; align-items: center; gap: 12px; padding: 12px 5%; font-size: 1.5rem; font-weight: 700; color: #6b6b70; }
+        .logo img { width: 36px; height: 36px; }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #777777;
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 56px; padding-top: 64px; padding-bottom: 72px; }
+        h1 { font-size: 3.2rem; line-height: 1.15; font-weight: 800; color: #3f3f44; margin-bottom: 20px; }
+        .hero p { font-size: 1.25rem; margin-bottom: 28px; }
+        .hero .small { font-size: 1rem; margin: 20px 0 0; }
+        .badge { display: inline-block; }
+        .badge img { height: 60px; width: auto; }
+        .hero-pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .hero-pictures img { width: 100%; height: auto; border-radius: 28px; }
+        .hero-pictures img:last-child { margin-top: 48px; }
+
+        /* Features */
+        h2 { font-size: 2.1rem; line-height: 1.2; font-weight: 800; color: #3f3f44; margin-bottom: 32px; }
+        .features { padding-bottom: 80px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; list-style: none; }
+        .grid img { width: 100%; height: auto; border-radius: 24px; margin-bottom: 16px; }
+        h3 { font-size: 1.15rem; line-height: 1.3; color: #3f3f44; margin-bottom: 6px; }
+        .pro { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #fff; background: #2563eb; border-radius: 6px; padding: 1px 7px; margin-left: 4px; vertical-align: 2px; }
+
+        /* Plain lists */
+        .band { background: #f5f5f7; padding: 72px 0; }
+        .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .card { background: #fff; border-radius: 20px; padding: 28px; }
+        .card h3 { font-size: 1.35rem; margin-bottom: 12px; }
+        .card ul { padding-left: 20px; }
+        .card li { margin-bottom: 8px; }
+        .more { padding-top: 72px; padding-bottom: 72px; }
+        .more .columns { gap: 28px 48px; }
+
+        /* Footer */
+        .footer { border-top: 2px solid #e3e3e3; padding: 36px 5%; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin-bottom: 16px; }
+        .footer-links a { color: #5c5c61; text-decoration: none; }
+        .footer-links a:hover { color: #2563eb; }
+
+        @media (max-width: 960px) {
+            .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; text-align: center; }
+            .hero-pictures { max-width: 560px; margin: 0 auto; }
+            .grid { grid-template-columns: 1fr 1fr; }
         }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            margin-right: 0.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-svg {
-            width: 36px;
-            height: 36px;
-        }
-
-        .btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-login {
-            background: transparent;
-            color: #2563eb;
-        }
-
-        .btn-signup {
-            background: #2563eb;
-            color: white;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn-signup:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-        }
-
-        /* Hero Section */
-        .hero {
-            display: flex;
-            align-items: center;
-            height: calc(100vh - 200px); /* Adjusted height to account for taller footer */
-            padding: 7rem 5% 2rem;
-            gap: 3rem;
-            overflow: hidden;
-        }
-
-        /* Mobile-first approach for phones */
-        @media (max-width: 768px) {
-            .hero {
-                height: auto !important;
-                min-height: auto !important;
-                max-height: none !important;
-                overflow: visible !important;
-                display: block !important;
-                padding-bottom: 20rem !important;
-            }
-            
-            .hero-content {
-                display: block !important;
-                width: 100% !important;
-                max-width: none !important;
-                text-align: center !important;
-                margin-bottom: 4rem !important;
-            }
-            
-            .phones-container {
-                position: relative !important;
-                display: block !important;
-                width: 100% !important;
-                height: auto !important;
-                max-height: none !important;
-                overflow: visible !important;
-                margin: 0 auto !important;
-                padding: 2rem 0 !important;
-                text-align: center !important;
-            }
-            
-            .phone {
-                display: block !important;
-                position: relative !important;
-                margin: 3rem auto !important;
-                width: 280px !important;
-                height: 560px !important;
-                z-index: 999 !important;
-            }
-        }
-
-        .hero-content {
-            flex: 1;
-            max-width: 600px;
-        }
-
-        .hero h1 {
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.3;
-            margin-bottom: 1.2rem;
-            color: #777777;
-        }
-
-        .hero h1 .highlight {
-            color: #777777;
-            position: relative;
-            display: inline-block;
-        }
-
-        .hero h1 .highlight::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 8px;
-            background: linear-gradient(90deg, rgba(177, 177, 183, 0.3) 0%, rgba(177, 177, 183, 0.7) 100%);
-            border-radius: 4px;
-            z-index: -1;
-            transform: translateY(5px);
-        }
-
-        .hero p {
-            font-size: 1.4rem;
-            color: #777777;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            font-weight: 400;
-            line-height: 1.4;
-            letter-spacing: -0.01em;
-        }
-
-        .download-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
-
-        .download-btn {
-            display: flex;
-            align-items: center;
-            padding: 1.25rem 2rem;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 14px;
-            transition: all 0.3s ease;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            font-size: 1.1rem;
-            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .download-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
-            transform: translateX(-100%);
-            transition: transform 0.6s ease;
-        }
-
-        .download-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5);
-        }
-
-        .download-btn:hover::before {
-            transform: translateX(100%);
-        }
-
-        /* App Store Button */
-        .app-store-btn {
-            display: inline-block;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .app-store-badge {
-            height: 60px;
-            width: auto;
-            transition: all 0.3s ease;
-        }
-
-        .app-store-btn:hover .app-store-badge {
-            transform: translateY(-3px);
-            filter: brightness(1.1);
-        }
-
-        .rating {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .stars {
-            color: #fbbf24;
-            font-size: 1.2rem;
-        }
-
-        .rating-text {
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-
-        /* Phone Mockups */
-        .phones-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 24px;
-            max-height: calc(100vh - 200px); /* Reduced to give more space */
-            overflow: visible;
-            z-index: 200; /* Higher than footer */
-        }
-
-        .phone {
-            width: 240px;
-            height: 512px;
-            background: #000;
-            border-radius: 40px;
-            padding: 8px;
-            transition: all 0.6s ease;
-            cursor: pointer;
-            position: relative;
-            z-index: 200; /* Higher than footer */
-        }
-
-        .phone-label {
-            position: absolute;
-            top: -40px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            color: #777777;
-            padding: 8px 12px;
-            font-family: -apple-system, "SF Pro Rounded", "SF Pro Text", "SF UI", "San Francisco", "Helvetica Neue", sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            opacity: 0;
-            transition: all 0.3s ease;
-            pointer-events: none;
-            background: transparent;
-            box-shadow: none;
-        }
-
-        .phone:hover {
-            /* No transform effect */
-        }
-
-        .phone:hover .phone-label {
-            opacity: 1;
-        }
-
-        .phone-2 {
-            position: relative;
-            z-index: 200; /* Same as other phones, higher than footer */
-        }
-
-        .hero-content::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            left: -100px;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0) 70%);
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .phone-screen {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 32px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .screen-content {
-            padding: 2rem 1.5rem;
-            color: white;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-            margin-bottom: 2rem;
-        }
-
-        .workout-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .workout-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .workout-stats {
-            display: flex;
-            justify-content: space-around;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            opacity: 0.8;
-        }
-
-        .exercise-list {
-            flex: 1;
-        }
-
-        .exercise {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 0.8rem;
-        }
-
-        .exercise-name {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Animations removed */
-
-        /* Footer - Made taller */
-        .footer {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            color: #B1B1B7;
-            padding: 2.5rem 5%; /* Increased from 0.5rem to 2.5rem */
-            text-align: center;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            z-index: 100;
-            border-top: 2px solid #E3E3E3;
-        }
-
-        @media (max-width: 768px) {
-            .footer {
-                position: relative !important;
-                bottom: auto !important;
-                left: auto !important;
-                z-index: 1 !important;
-            }
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-links a {
-            color: #777777;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            font-size: 1rem;
-        }
-
-        .footer-links a:hover {
-            color: #2563eb;
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            .navbar {
-                padding: 0.5rem 4%;
-            }
-
-            .logo {
-                font-size: 1.1rem;
-                white-space: nowrap;
-            }
-
-            .logo-icon {
-                width: 28px;
-                height: 28px;
-                margin-right: 0.4rem;
-            }
-
-            .logo-svg {
-                width: 24px;
-                height: 24px;
-            }
-
-            .hero {
-                padding: 5rem 4% 12rem;
-                gap: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 1.8rem;
-                line-height: 1.3;
-                margin-bottom: 1rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .download-btn {
-                padding: 1rem 1.5rem;
-                font-size: 1rem;
-            }
-
-            .app-store-badge {
-                height: 50px;
-            }
-
-            .phones-container {
-                flex-direction: column !important;
-                align-items: center !important;
-                justify-content: flex-start !important;
-                gap: 40px !important;
-                margin-top: 3rem !important;
-                display: flex !important;
-                height: auto !important;
-                max-height: none !important;
-                overflow: visible !important;
-                flex: none !important;
-            }
-
-            .phone {
-                width: 280px !important;
-                height: 560px !important;
-                display: block !important;
-                position: relative !important;
-                z-index: 300 !important;
-                flex-shrink: 0 !important;
-            }
-
-            .footer {
-                padding: 1.5rem 4%;
-                position: relative;
-                z-index: 50 !important;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .footer-links a {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            html, body {
-                overflow: auto;
-                height: auto;
-            }
-
-            .navbar {
-                padding: 0.75rem 4%;
-            }
-
-            .logo {
-                font-size: 1.4rem;
-                white-space: nowrap;
-            }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 6rem 4% 15rem;
-                gap: 2.5rem;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-                line-height: 1.3;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-content::before {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-            .phones-container {
-                flex-direction: column !important;
-                align-items: center !important;
-                justify-content: flex-start !important;
-                height: auto !important;
-                gap: 40px !important;
-                margin-top: 3rem !important;
-                max-height: none !important;
-                display: flex !important;
-                overflow: visible !important;
-                flex: none !important;
-            }
-
-            .phone {
-                width: 320px !important;
-                height: 640px !important;
-                display: block !important;
-                position: relative !important;
-                z-index: 300 !important;
-                flex-shrink: 0 !important;
-            }
-
-            .download-buttons {
-                flex-direction: column;
-                align-items: center;
-                gap: 1rem;
-            }
-
-            .footer {
-                position: relative;
-                padding: 2rem 4%;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 1024px) and (min-width: 769px) {
-            .hero {
-                padding: 7rem 4% 2rem;
-                gap: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 2.8rem;
-            }
-
-            .hero p {
-                font-size: 1.3rem;
-            }
-
-            .phone {
-                width: 220px;
-                height: 480px;
-            }
-
-            .phones-container {
-                gap: 20px;
-            }
+        @media (max-width: 640px) {
+            .logo { font-size: 1.15rem; }
+            h1 { font-size: 2.3rem; }
+            h2 { font-size: 1.7rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-pictures { gap: 12px; }
+            .hero-pictures img, .grid img { border-radius: 18px; }
+            .grid { gap: 32px 14px; }
+            .columns { grid-template-columns: 1fr; }
+            .band, .more { padding-top: 48px; padding-bottom: 48px; }
         }
     </style>
 </head>
 <body>
-<!-- Navigation -->
 <nav class="navbar">
     <div class="logo">
-        <div class="logo-icon">
-            <img src="assets/icons/finder.svg" alt="Gipfel Logo" class="logo-svg">
-        </div>
+        <img src="assets/icons/finder.svg" alt="">
         Gipfel: Workout Planner
     </div>
 </nav>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="hero-content">
-        <h1>
-            Log Workouts<br>
-            <span class="highlight">Reach New Heights</span><br>
-            Get Stronger
-        </h1>
-        <p>Gipfel is a free workout tracker for iOS. Build routines and track progress.</p>
-
-        <div class="download-buttons">
-            <a href="#" class="app-store-btn">
-                <img src="assets/app-store/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on App Store" class="app-store-badge">
+<main>
+    <section class="hero wrap">
+        <div>
+            <h1>Plan the week. Log the set. Climb the mountain.</h1>
+            <p>Gipfel is a visual workout planner and training log for people who lift. A tiger keeps you company, and every workout takes you up a real mountain.</p>
+            <a class="badge" href="https://apps.apple.com/app/id6751023962">
+                <img src="assets/app-store/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store">
             </a>
+            <p class="small">Free to download. No account, no ads.</p>
+            <p class="small"><strong>Coming in 2.0:</strong> this page shows Gipfel 2.0, which isn't out yet. The App Store has version 1.6 for now, and 2.0 will be a free update.</p>
         </div>
-    </div>
-
-    <div class="phones-container">
-        <div class="phone phone-1" onclick="highlightPhone(1)" style="background: none; padding: 0;">
-            <div class="phone-label">Plan Workouts</div>
-            <img src="assets/images/PlanWorkout.png" alt="Plan Workout Screen" style="width: 100%; height: 100%; object-fit: contain; border-radius: 40px;">
+        <div class="hero-pictures">
+            <img src="assets/images/2.0/02-path.jpg" width="720" height="1565" alt="Your day in Gipfel: where your training is heading and the workout that still fits today">
+            <img src="assets/images/2.0/04-climb.jpg" width="720" height="1565" alt="Your climb: 5,609 metres so far, now on Mount Olympus, with this week's quests">
         </div>
+    </section>
 
-        <div class="phone phone-2" onclick="highlightPhone(2)" style="background: none; padding: 0;">
-            <div class="phone-label">Log Workouts</div>
-            <img src="assets/images/LogWorkout.png" alt="Log Workout Screen" style="width: 100%; height: 100%; object-fit: contain; border-radius: 40px;">
+    <section class="features wrap">
+        <h2>What you can do with it</h2>
+        <ul class="grid">
+            <li>
+                <img loading="lazy" src="assets/images/2.0/01-tiger.jpg" width="720" height="1565" alt="Asking the tiger what to train today">
+                <h3>Ask the tiger <span class="pro">Pro</span></h3>
+                <p>Ask what to train or how you're doing, or tell him to change today's workout.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/03-timeline.jpg" width="720" height="1565" alt="A timeline of past bench press sets above today's sets">
+                <h3>Targets from your past sets <span class="pro">Pro</span></h3>
+                <p>Scroll through your past sets. The one you stop on becomes today's target.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/05-stretch.jpg" width="720" height="1565" alt="A moving figure showing a biceps stretch with a timer">
+                <h3>Stretches that match</h3>
+                <p>35 stretches, picked for the muscles you just trained and shown by a moving figure.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/06-cardio.jpg" width="720" height="1565" alt="Jump rope and bench press in the same workout">
+                <h3>Cardio and lifting together</h3>
+                <p>Add a run, a walk or jump rope to any workout, with an effort to aim for.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/07-muscles.jpg" width="720" height="1565" alt="A muscle map with overdue muscles in red">
+                <h3>A map of your muscles</h3>
+                <p>See what you trained, and which muscles you've been missing.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/08-body.jpg" width="720" height="1565" alt="Body measurements placed around a figure">
+                <h3>Measurements on a body</h3>
+                <p>Tap a spot on the body to log a measurement and see where it's heading.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/09-program.jpg" width="720" height="1565" alt="Building a two-day program by chatting">
+                <h3>Programs by asking <span class="pro">Pro</span></h3>
+                <p>Say what you want, like two days a week, and get a program built from how you really train.</p>
+            </li>
+            <li>
+                <img loading="lazy" src="assets/images/2.0/10-summary.jpg" width="720" height="1565" alt="A finished workout summed up">
+                <h3>Every session summed up</h3>
+                <p>What you lifted, how far you climbed, and how it compares with last time.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="band">
+        <div class="wrap">
+            <h2>Free and Pro</h2>
+            <div class="columns">
+                <div class="card">
+                    <h3>Free</h3>
+                    <ul>
+                        <li>Plan your whole week</li>
+                        <li>Log one workout a week</li>
+                        <li>Muscle map, records and your climb</li>
+                        <li>Stretching</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Gipfel Pro</h3>
+                    <ul>
+                        <li>Log as many workouts as you like</li>
+                        <li>The tiger's chat, the set timeline and the day planner</li>
+                        <li>Programs that adapt to your training</li>
+                        <li>The Apple Watch app</li>
+                        <li>Every chart type and time range</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 24px">Pro is a monthly or annual subscription, or a one-time lifetime purchase. Prices are shown in the app.</p>
         </div>
+    </section>
 
-        <div class="phone phone-3" onclick="highlightPhone(3)" style="background: none; padding: 0;">
-            <div class="phone-label">Track Progress</div>
-            <img src="assets/images/Track.png" alt="Track Progress Screen" style="width: 100%; height: 100%; object-fit: contain; border-radius: 40px;">
+    <section class="more wrap">
+        <h2>Good to know</h2>
+        <div class="columns">
+            <div>
+                <h3>Works without signal</h3>
+                <p>Plan and log in a basement gym. You don't need an account.</p>
+            </div>
+            <div>
+                <h3>Bring your history</h3>
+                <p>Import from Strong or Hevy, and export everything whenever you want it.</p>
+            </div>
+            <div>
+                <h3>Works with Apple Health</h3>
+                <p>Finished workouts are saved to Health, and your walks and runs count towards your climb.</p>
+            </div>
+            <div>
+                <h3>Your data stays yours</h3>
+                <p>I can't see your training, and there are no ads or trackers. <a href="/privacy-policy" style="color: #2563eb">Read the privacy policy</a></p>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+</main>
 
-<!-- Footer -->
 <footer class="footer">
     <div class="footer-links">
         <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-and-conditions">Terms & Conditions</a>
-        <a href="mailto:alvin_askoolum@icloud.com?subject=Gipfel Support">Contact/Support</a>
+        <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+        <a href="mailto:alvin_askoolum@icloud.com?subject=Gipfel%20Support">Contact/Support</a>
     </div>
-    <div>
-        © 2026 Gipfel. All rights reserved.
-    </div>
+    <div>© 2026 Gipfel. All rights reserved.</div>
 </footer>
-
-<script>
-    // Phone interaction
-    function highlightPhone(phoneNumber) {
-        const labels = document.querySelectorAll('.phone-label');
-        labels.forEach(label => label.style.opacity = '0');
-
-        const selectedPhone = document.querySelector(`.phone-${phoneNumber}`);
-        const selectedLabel = selectedPhone.querySelector('.phone-label');
-
-        selectedLabel.style.opacity = '1';
-
-        setTimeout(() => {
-            selectedLabel.style.opacity = '0';
-        }, 1500);
-    }
-
-    // Disable scrolling for navigation
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            // Navigation clicks don't trigger scrolling on PC
-        });
-    });
-
-    // Navbar background on scroll
-    window.addEventListener('scroll', () => {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        } else {
-            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        }
-    });
-
-    // Add entrance animations
-    window.addEventListener('load', () => {
-        const heroContent = document.querySelector('.hero-content');
-        const phones = document.querySelectorAll('.phone');
-
-        heroContent.style.opacity = '0';
-        heroContent.style.transform = 'translateX(-50px)';
-
-        setTimeout(() => {
-            heroContent.style.transition = 'all 1s ease';
-            heroContent.style.opacity = '1';
-            heroContent.style.transform = 'translateX(0)';
-        }, 300);
-
-        phones.forEach((phone, index) => {
-            phone.style.opacity = '0';
-            phone.style.transform = 'translateY(50px)';
-
-            setTimeout(() => {
-                phone.style.transition = 'all 0.8s ease';
-                phone.style.opacity = '1';
-                phone.style.transform = 'translateY(0)';
-            }, 600 + (index * 200));
-        });
-    });
-
-    // Interactive phone rotation removed
-</script>
 </body>
 </html>
